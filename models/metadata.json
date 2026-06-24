@@ -1,0 +1,115 @@
+{
+  "project": "Talk2Mind",
+  "version": "1.0.0",
+  "description": "Multimodal mental well-being assessment system",
+  "ser": {
+    "accuracy": 1.0,
+    "weighted_f1": 1.0,
+    "classification_report": {
+      "angry": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "calm": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "disgust": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "fearful": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "happy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "neutral": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "sad": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "surprised": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 16.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 16.0
+      }
+    },
+    "classes": [
+      "angry",
+      "calm",
+      "disgust",
+      "fearful",
+      "happy",
+      "neutral",
+      "sad",
+      "surprised"
+    ],
+    "model_path": "D:\\DATA VIDHVAN INTERNSHIP\\BIG PROJECT\\models\\ser_model.pkl"
+  },
+  "fusion": {
+    "mae": 2.980512149077861,
+    "rmse": 3.7244475313437584,
+    "r2": 0.7745929828682302,
+    "n_sessions": 2500,
+    "model_path": "D:\\DATA VIDHVAN INTERNSHIP\\BIG PROJECT\\models\\fusion_model.pkl",
+    "note": "Trained on synthetic multimodal sessions with proxy wellbeing labels"
+  },
+  "evaluation_fer": {
+    "accuracy": 0.2857142857142857,
+    "macro_f1": 0.18367346938775508,
+    "n_test": 105
+  },
+  "evaluation_ser": {
+    "accuracy": 1.0,
+    "weighted_f1": 1.0,
+    "n_test": 16
+  },
+  "evaluation_fusion_ablation": {
+    "full_fusion": {
+      "mae": 2.9643911924770956
+    },
+    "questionnaire_only": {
+      "mae": 26.684655043918998
+    },
+    "face_only": {
+      "mae": 40.99224383481255
+    },
+    "speech_only": {
+      "mae": 42.51201919491998
+    }
+  }
+}

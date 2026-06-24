@@ -1,0 +1,25 @@
+services:
+  talk2mind-ui:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./talk2mind.db:/app/talk2mind.db
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  talk2mind-api:
+    build: .
+    command: uvicorn backend.api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./talk2mind.db:/app/talk2mind.db
+    env_file:
+      - .env
+    restart: unless-stopped
