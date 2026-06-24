@@ -3,69 +3,69 @@
   "version": "1.0.0",
   "description": "Multimodal mental well-being assessment system",
   "ser": {
-    "accuracy": 1.0,
-    "weighted_f1": 1.0,
+    "accuracy": 0.9342105263157895,
+    "weighted_f1": 0.9332975910821432,
     "classification_report": {
       "angry": {
-        "precision": 1.0,
+        "precision": 0.9302325581395349,
         "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 2.0
+        "f1-score": 0.963855421686747,
+        "support": 40.0
       },
       "calm": {
-        "precision": 1.0,
+        "precision": 0.7843137254901961,
         "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 2.0
+        "f1-score": 0.8791208791208791,
+        "support": 40.0
       },
       "disgust": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 2.0
+        "precision": 0.975,
+        "recall": 0.975,
+        "f1-score": 0.975,
+        "support": 40.0
       },
       "fearful": {
         "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 2.0
+        "recall": 0.9,
+        "f1-score": 0.9473684210526315,
+        "support": 40.0
       },
       "happy": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 2.0
+        "precision": 0.9090909090909091,
+        "recall": 0.975609756097561,
+        "f1-score": 0.9411764705882353,
+        "support": 41.0
       },
       "neutral": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 2.0
+        "precision": 0.9333333333333333,
+        "recall": 0.6363636363636364,
+        "f1-score": 0.7567567567567568,
+        "support": 22.0
       },
       "sad": {
         "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 2.0
+        "recall": 0.9024390243902439,
+        "f1-score": 0.9487179487179487,
+        "support": 41.0
       },
       "surprised": {
         "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 2.0
+        "recall": 0.95,
+        "f1-score": 0.9743589743589743,
+        "support": 40.0
       },
-      "accuracy": 1.0,
+      "accuracy": 0.9342105263157895,
       "macro avg": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 16.0
+        "precision": 0.9414963157567466,
+        "recall": 0.9174265521064302,
+        "f1-score": 0.9232943590352716,
+        "support": 304.0
       },
       "weighted avg": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 16.0
+        "precision": 0.9420654998396377,
+        "recall": 0.9342105263157895,
+        "f1-score": 0.9332975910821432,
+        "support": 304.0
       }
     },
     "classes": [
@@ -89,27 +89,90 @@
     "note": "Trained on synthetic multimodal sessions with proxy wellbeing labels"
   },
   "evaluation_fer": {
-    "accuracy": 0.2857142857142857,
-    "macro_f1": 0.18367346938775508,
-    "n_test": 105
+    "accuracy": 0.4917804402340485,
+    "macro_f1": 0.30804476886999044,
+    "n_test": 3589
   },
   "evaluation_ser": {
-    "accuracy": 1.0,
-    "weighted_f1": 1.0,
-    "n_test": 16
+    "accuracy": 0.9342105263157895,
+    "weighted_f1": 0.9332975910821432,
+    "n_test": 304
   },
   "evaluation_fusion_ablation": {
     "full_fusion": {
-      "mae": 2.9643911924770956
+      "mae": 3.0303770807405894
     },
     "questionnaire_only": {
-      "mae": 26.684655043918998
+      "mae": 26.73227932625395
     },
     "face_only": {
-      "mae": 40.99224383481255
+      "mae": 41.03308528452473
     },
     "speech_only": {
-      "mae": 42.51201919491998
+      "mae": 42.55286064463215
     }
+  },
+  "fer": {
+    "accuracy": 0.4917804402340485,
+    "macro_f1": 0.30804476886999044,
+    "epochs_trained": 12,
+    "classification_report": {
+      "angry": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "disgust": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "fear": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "happy": {
+        "precision": 0.27586206896551724,
+        "recall": 0.8345323741007195,
+        "f1-score": 0.41465594280607687,
+        "support": 278.0
+      },
+      "sad": {
+        "precision": 0.6508344030808729,
+        "recall": 0.4065757818765036,
+        "f1-score": 0.5004935834155972,
+        "support": 1247.0
+      },
+      "surprise": {
+        "precision": 0.9801324503311258,
+        "recall": 0.5342960288808665,
+        "f1-score": 0.6915887850467289,
+        "support": 831.0
+      },
+      "neutral": {
+        "precision": 0.6576271186440678,
+        "recall": 0.4720194647201946,
+        "f1-score": 0.5495750708215298,
+        "support": 1233.0
+      },
+      "accuracy": 0.4917804402340485,
+      "macro avg": {
+        "precision": 0.3663508630030834,
+        "recall": 0.3210605213683263,
+        "f1-score": 0.30804476886999044,
+        "support": 3589.0
+      },
+      "weighted avg": {
+        "precision": 0.7003690329695078,
+        "recall": 0.4917804402340485,
+        "f1-score": 0.5549529655380655,
+        "support": 3589.0
+      }
+    },
+    "model_path": "D:\\DATA VIDHVAN INTERNSHIP\\BIG PROJECT\\models\\fer_model.keras"
   }
 }

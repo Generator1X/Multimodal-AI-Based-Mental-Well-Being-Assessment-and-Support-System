@@ -4,9 +4,9 @@
 
 | Split | Samples |
 |-------|---------|
-| Train | 840 |
-| Val   | 105 |
-| Test  | 105 |
+| Train | 28709 |
+| Val   | 3589 |
+| Test  | 3589 |
 
 **Classes:** angry, disgust, fear, happy, sad, surprise, neutral
 
@@ -14,9 +14,9 @@
 
 | Split | Samples |
 |-------|---------|
-| Train | 126 |
-| Val   | 16 |
-| Test  | 16 |
+| Train | 2430 |
+| Val   | 304 |
+| Test  | 304 |
 
 **Classes:** angry, calm, disgust, fearful, happy, neutral, sad, surprised
 

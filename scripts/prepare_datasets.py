@@ -28,9 +28,81 @@ RAVDESS_EMOTION_MAP = {
 }
 
 
+def _load_image_array(path: Path) -> np.ndarray:
+    import cv2
+    img = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
+    if img is None:
+        raise ValueError(f"Could not read image: {path}")
+    return img.reshape(48, 48, 1).astype(np.float32) / 255.0
+
+
+def _prepare_fer_from_folders(fer_dir: Path) -> dict:
+    """Load FER2013 from train/test image folders (Kaggle msambare layout)."""
+    emotion_to_id = {e: i for i, e in enumerate(FER_EMOTIONS)}
+
+    def load_split(split_dir: Path) -> tuple[np.ndarray, np.ndarray]:
+        paths, labels = [], []
+        for emo_dir in sorted(split_dir.iterdir()):
+            if not emo_dir.is_dir():
+                continue
+            emo = emo_dir.name
+            if emo not in emotion_to_id:
+                continue
+            for img_path in emo_dir.glob("*.jpg"):
+                paths.append(img_path)
+                labels.append(emotion_to_id[emo])
+        if not paths:
+            return np.array([]), np.array([], dtype=np.int32)
+        X = np.stack([_load_image_array(p) for p in paths])
+        y = np.array(labels, dtype=np.int32)
+        return X, y
+
+    train_dir = fer_dir / "train"
+    test_dir = fer_dir / "test"
+    X_train, y_train = load_split(train_dir)
+    X_test_all, y_test_all = load_split(test_dir) if test_dir.exists() else (np.array([]), np.array([], dtype=np.int32))
+
+    if len(X_test_all):
+        X_val, y_val = X_test_all[: len(X_test_all) // 2], y_test_all[: len(y_test_all) // 2]
+        X_test, y_test = X_test_all[len(X_test_all) // 2 :], y_test_all[len(y_test_all) // 2 :]
+    else:
+        from sklearn.model_selection import train_test_split
+        X_train, X_temp, y_train, y_temp = train_test_split(
+            X_train, y_train, test_size=0.2, random_state=RANDOM_SEED, stratify=y_train
+        )
+        X_val, X_test, y_val, y_test = train_test_split(
+            X_temp, y_temp, test_size=0.5, random_state=RANDOM_SEED, stratify=y_temp
+        )
+
+    splits = {
+        "train": {"X": X_train, "y": y_train},
+        "val": {"X": X_val, "y": y_val},
+        "test": {"X": X_test, "y": y_test},
+    }
+
+    out_dir = PROCESSED_DATA_DIR / "fer"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for key, data in splits.items():
+        np.save(out_dir / f"X_{key}.npy", data["X"])
+        np.save(out_dir / f"y_{key}.npy", data["y"])
+
+    return {
+        "n_train": len(y_train),
+        "n_val": len(y_val),
+        "n_test": len(y_test),
+        "emotions": FER_EMOTIONS,
+    }
+
+
 def prepare_fer_splits() -> dict:
-    """Load FER2013 CSV and create numpy arrays for training."""
-    csv_path = RAW_DATA_DIR / "fer2013" / "fer2013.csv"
+    """Load FER2013 and create numpy arrays for training."""
+    fer_dir = RAW_DATA_DIR / "fer2013"
+    train_dir = fer_dir / "train"
+    if train_dir.exists() and any(train_dir.glob("*/*.jpg")):
+        print("Loading FER2013 from image folders...")
+        return _prepare_fer_from_folders(fer_dir)
+
+    csv_path = fer_dir / "fer2013.csv"
     if not csv_path.exists():
         raise FileNotFoundError(f"FER2013 not found at {csv_path}. Run scripts/download_datasets.py --demo")
 

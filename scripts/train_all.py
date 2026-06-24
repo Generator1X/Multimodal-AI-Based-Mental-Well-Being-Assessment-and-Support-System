@@ -17,9 +17,21 @@ STEPS = [
 ]
 
 
+def _has_real_data() -> bool:
+    fer = ROOT / "data" / "raw" / "fer2013"
+    rav = ROOT / "data" / "raw" / "ravdess"
+    fer_ok = (fer / "fer2013.csv").exists() or any(fer.glob("train/*/*.jpg"))
+    rav_ok = any(rav.glob("**/*.wav"))
+    return fer_ok and rav_ok
+
+
 def main():
     python = sys.executable
-    for step in STEPS:
+    steps = STEPS
+    if _has_real_data():
+        steps = [s for s in STEPS if s != ["scripts/download_datasets.py", "--demo"]]
+        print("Real datasets detected — skipping demo download.")
+    for step in steps:
         cmd = [python] + step
         print(f"\n>>> {' '.join(cmd)}")
         subprocess.check_call(cmd, cwd=ROOT)

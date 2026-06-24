@@ -17,6 +17,7 @@ reportlab>=4.0.0
 fpdf2>=2.7.0
 jupyter>=1.0.0
 nbformat>=5.9.0
+kagglesdk>=0.1.28
 python-dotenv>=1.0.0
 fastapi>=0.110.0
 uvicorn>=0.27.0
